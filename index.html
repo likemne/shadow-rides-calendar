@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календарь поездок шадоводов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 20px;
+            color: #333;
+        }
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .month-block {
+            margin-bottom: 20px;
+        }
+        .month-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+            text-transform: capitalize;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        th, td {
+            border: 1px solid #c0c0c0;
+            padding: 4px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 11px;
+            height: 45px;
+        }
+        th {
+            font-weight: normal;
+            color: #666;
+            text-align: center;
+            height: auto;
+            padding: 6px 4px;
+        }
+        .weekend {
+            background-color: #d6e5c9; /* Зеленый цвет как в Excel */
+        }
+        .date-num {
+            font-size: 12px;
+            margin-bottom: 2px;
+            color: #000;
+        }
+        .check {
+            color: #4a6b32;
+            font-weight: bold;
+            margin-right: 2px;
+        }
+        .event-text {
+            font-size: 9.5px;
+            color: #222;
+            line-height: 1.1;
+            word-wrap: break-word;
+        }
+        .footer-stats {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            gap: 15px;
+        }
+        .total-days {
+            background-color: #d6e5c9;
+            border: 1px solid #c0c0c0;
+            padding: 6px 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calendar-container">
+        
+        <!-- АПРЕЛЬ -->
+        <div class="month-block">
+            <div class="month-title">Апрель</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text">Тренировка / Эндуро-парк</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ИЮЛЬ (Твой список) -->
+        <div class="month-block">
+            <div class="month-title">Июль</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text">Руян-на-Оби</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text">Карпысакский водопад</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text">Маяк на Шлюзе</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text">Самолеты в Толмачах</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text">Трасса в сторону Морозово</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text">Буготакские сопки</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text">Легостаевский заказник</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text">Бердские скалы</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 31</div><div class="event-text">Мраморное озеро</div></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- МАЙ -->
+        <div class="month-block">
+            <div class="month-title">Май</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td></td><td></td><td></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text">Открытие сезона</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 2</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">4</div></td><td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 9</div><div class="event-text">День Победы</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 16</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 23</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 30</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">31</div></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- АВГУСТ -->
+        <div class="month-block">
+            <div class="month-title">Август</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td></td><td></td><td></td><td></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td><td><div class="date-num">5</div></td><td><div class="date-num">6</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 7</div><div class="event-text">Талицкий водопад</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text">Барсуковская пещера</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">9</div></td><td><div class="date-num">10</div></td><td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text">Сузун (музей)</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">16</div></td><td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 21</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 28</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">30</div></td><td><div class="date-num">31</div></td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ИЮНЬ -->
+        <div class="month-block">
+            <div class="month-title">Июнь</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 6</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td><td><div class="date-num">10</div></td><td><div class="date-num">11</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 13</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">15</div></td><td><div class="date-num">16</div></td><td><div class="date-num">17</div></td><td><div class="date-num">18</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 20</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 27</div><div class="event-text">Свободно</div></td>
+                        <td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- СЕНТЯБРЬ -->
+        <div class="month-block">
+            <div class="month-title">Сентябрь</div>
+            <table>
+                <thead>
+                    <tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td><td><div class="date-num">10</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td><td><div class="date-num">17</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td><td><div class="date-num">24</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text">Закрытие сезона</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Итог -->
+        <div class="footer-stats">
+            <span>Количество выходных дней</span>
+            <div class="total-days">55</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
