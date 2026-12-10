@@ -3,138 +3,421 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Календарь поездок шадоводов</title>
+    <title>Календарь поездок шадоводов — сезон 2027 | HSFC</title>
+    <meta name="description" content="План совместных поездок участников фан-группы Honda Shadow из Новосибирска, Краснообска, Бердска и Искитима. Сезон 2027.">
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 20px; color: #333; }
-        .header {
-            max-width: 1200px;
-            margin: 0 auto 20px auto;
-            background: #fff;
-            padding: 20px 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 20px;
+        :root {
+            --primary: #4a6b32;
+            --primary-light: #eaf2e2;
+            --primary-mid: #d6e5c9;
+            --primary-dark: #364f24;
+            --honda-red: #c8102e;
+            --honda-red-soft: #fff0f2;
+            --bg: #eef1e9;
+            --card: #ffffff;
+            --text: #1f2419;
+            --text-muted: #6b7365;
+            --text-soft: #8a9285;
+            --border: #dde3d6;
+            --border-strong: #c5cdbb;
+            --shadow-sm: 0 1px 2px rgba(30,40,20,0.04), 0 2px 6px rgba(30,40,20,0.06);
+            --shadow-md: 0 4px 12px rgba(30,40,20,0.08), 0 2px 4px rgba(30,40,20,0.04);
+            --radius: 14px;
+            --radius-sm: 8px;
         }
-        .logo {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #4a6b32;
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px 16px 48px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
-        .header-text h1 {
-            margin: 0 0 5px 0;
-            font-size: 22px;
-            color: #333;
-        }
-        .header-text a {
-            color: #4a6b32;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        .header-text a:hover { text-decoration: underline; }
-        .calendar-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
+
+        .page {
             max-width: 1200px;
             margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
-        .month-block { margin-bottom: 20px; }
-        .month-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #444; text-transform: capitalize; }
-        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        th, td { border: 1px solid #c0c0c0; padding: 4px; text-align: left; vertical-align: top; font-size: 11px; height: 45px; }
-        th { font-weight: normal; color: #666; text-align: center; height: auto; padding: 6px 4px; }
-        .weekend { background-color: #d6e5c9; }
-        .date-num { font-size: 12px; margin-bottom: 2px; color: #000; }
-        .check { color: #4a6b32; font-weight: bold; margin-right: 2px; }
-        .event-text { font-size: 9.5px; color: #222; line-height: 1.1; word-wrap: break-word; cursor: help; }
-        .footer-stats { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; margin-top: 10px; font-weight: bold; font-size: 14px; gap: 15px; }
-        .total-days { background-color: #d6e5c9; border: 1px solid #c0c0c0; padding: 6px 30px; text-align: center; }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: var(--card);
+            padding: 24px 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+        }
+        .logo {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-mid);
+            background: var(--primary-light);
+            flex-shrink: 0;
+        }
+        .header-text { flex: 1; min-width: 0; }
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .season-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--primary-mid);
+            white-space: nowrap;
+        }
+        .header-subtitle {
+            margin: 0 0 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 16px;
+            font-size: 13px;
+        }
+        .cities { color: var(--text-muted); }
+        .vk-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            transition: background 0.15s, color 0.15s;
+        }
+        .vk-link:hover { background: var(--primary-mid); color: var(--primary-dark); }
+
+        /* ---------- INFO BANNER ---------- */
+        .info-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 20px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+        .info-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+        .info-content strong { display: block; font-size: 16px; margin-bottom: 4px; }
+        .info-content p { margin: 0; font-size: 14px; opacity: 0.92; }
+
+        /* ---------- LEGEND ---------- */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            align-items: center;
+            background: var(--card);
+            padding: 14px 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+        .legend-swatch {
+            width: 18px; height: 18px;
+            border-radius: 5px;
+            border: 1px solid var(--border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .swatch-weekend { background: var(--primary-mid); }
+        .swatch-free { background: var(--card); color: var(--primary); }
+        .swatch-special { background: var(--honda-red-soft); color: var(--honda-red); border-color: #f5c2cb; font-size: 12px; }
+        .swatch-info { background: var(--card); color: var(--text-soft); }
+
+        /* ---------- CALENDAR ---------- */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .month-block {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        .month-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 14px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+        .month-title::before {
+            content: '';
+            width: 4px; height: 20px;
+            border-radius: 2px;
+            background: var(--primary);
+        }
+        .month-badge {
+            margin-left: auto;
+            background: var(--honda-red);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 3px;
+            table-layout: fixed;
+        }
+        th {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+            padding: 4px 2px 8px;
+            text-align: center;
+        }
+        td {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 6px;
+            vertical-align: top;
+            height: 56px;
+            background: #fcfdfa;
+            position: relative;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        td.empty { background: transparent; border-color: transparent; pointer-events: none; }
+        td.weekend { background: var(--primary-light); border-color: #d0e0c2; }
+        td:hover:not(.empty) {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(74,107,50,0.15);
+            z-index: 1;
+        }
+
+        .date-num {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .check { color: var(--primary); font-size: 10px; font-weight: 900; }
+
+        .event-text {
+            font-size: 9.5px;
+            line-height: 1.25;
+            color: var(--text);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .event-text.free { color: var(--text-soft); font-style: italic; }
+        .event-text.special {
+            color: var(--honda-red);
+            font-weight: 800;
+            font-size: 9px;
+            letter-spacing: 0.01em;
+        }
+        .event-text[data-tooltip] { cursor: help; }
+        .event-text[data-tooltip]:hover {
+            color: var(--primary-dark);
+            text-decoration: underline dotted;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-stats {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 4px;
+        }
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            min-width: 160px;
+        }
+        .stat-value { font-size: 26px; font-weight: 900; color: var(--primary); line-height: 1.1; }
+        .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        .footer-note {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-soft);
+            margin: 4px 0 0;
+        }
+        .footer-note a { color: var(--primary); }
+
+        /* ---------- TOOLTIP ---------- */
+        .floating-tooltip {
+            position: fixed;
+            background: #1f2419;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.45;
+            max-width: 280px;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.12s, transform 0.12s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            white-space: pre-line;
+        }
+        .floating-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .calendar-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding: 16px 12px 32px; }
+            .header { flex-direction: column; text-align: center; padding: 20px; }
+            .header-meta { justify-content: center; }
+            .header h1 { font-size: 20px; }
+            .info-banner { flex-direction: column; gap: 10px; padding: 18px 20px; }
+            .info-icon { font-size: 24px; }
+            .legend { padding: 12px 16px; gap: 6px 16px; font-size: 12px; }
+            .month-block { padding: 14px 12px 16px; }
+            td { height: 50px; padding: 4px; }
+            .event-text { font-size: 9px; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <img src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/sBNzeCX17MUQIbL1saYYW2PitsEKLUvFmjAQEyOubVd-0KIrTfdivMrXCZMVYYMSqmaXFHcOG3FiECHiaV7qRYr9.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2048x2048&from=bu&u=aeLWWG9ZcZiCFjAmqhl2l4B0pPc1bL6PfCYsvJlRZ3Y&cs=2048x0" alt="HSFC Logo" class="logo">
+<div class="page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <img
+            src="https://sun9-70.vkuserphoto.ru/s/v1/ig2/sBNzeCX17MUQIbL1saYYW2PitsEKLUvFmjAQEyOubVd-0KIrTfdivMrXCZMVYYMSqmaXFHcOG3FiECHiaV7qRYr9.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2048x2048&from=bu&u=aeLWWG9ZcZiCFjAmqhl2l4B0pPc1bL6PfCYsvJlRZ3Y&cs=2048x0"
+            alt="HSFC Logo" class="logo">
         <div class="header-text">
-            <h1>Календарь поездок шадоводов</h1>
-            <a href="https://vk.ru/hsfc54" target="_blank">HSFC | Honda Shadow Fan Club</a>
+            <div class="header-top">
+                <h1>Календарь поездок шадоводов</h1>
+                <span class="season-badge">Сезон 2027</span>
+            </div>
+            <p class="header-subtitle">План совместных выездов участников фан-группы Honda Shadow</p>
+            <div class="header-meta">
+                <span class="cities">📍 Новосибирск • Краснообск • Бердск • Искитим</span>
+                <a href="https://vk.ru/hsfc54" target="_blank" rel="noopener noreferrer" class="vk-link">HSFC | Honda Shadow Fan Club →</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= INFO BANNER ================= -->
+    <div class="info-banner">
+        <div class="info-icon">🏍️</div>
+        <div class="info-content">
+            <strong>Для кого этот календарь</strong>
+            <p>План поездок для участников фан-группы Honda Shadow из Новосибирска, Краснообска, Бердска и Искитима. Все, кто готов доехать до точки старта, — присоединяйтесь к выездам!</p>
         </div>
     </div>
 
+    <!-- ================= LEGEND ================= -->
+    <div class="legend">
+        <div class="legend-item"><span class="legend-swatch swatch-weekend"></span> Выходной или праздник</div>
+        <div class="legend-item"><span class="legend-swatch swatch-free">✓</span> День доступен для поездки</div>
+        <div class="legend-item"><span class="legend-swatch swatch-special">!</span> Ключевое событие сезона</div>
+        <div class="legend-item"><span class="legend-swatch swatch-info">?</span> Наведите на маршрут — координаты</div>
+    </div>
+
+    <!-- ================= CALENDAR ================= -->
     <div class="calendar-container">
-        
-        <!-- АПРЕЛЬ (всё свободно) -->
+
+        <!-- АПРЕЛЬ -->
         <div class="month-block">
             <div class="month-title">Апрель</div>
             <table>
                 <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td></td><td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text">Свободно</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                        <td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- ИЮЛЬ (все поездки здесь) -->
-        <div class="month-block">
-            <div class="month-title">Июль</div>
-            <table>
-                <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td></td><td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text" title="Широта: 56.146664, Долгота: 83.955849">Руян-на-Оби</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text" title="Карпысак: 55.052740, 83.728697; Буготак: 54.900000, 83.650000">Карпысакский вдп. + Буготакские сопки</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text" title="Широта: 54.849341, Долгота: 83.041352">Маяк на Шлюзе</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text" title="Широта: 55.012622, Долгота: 82.650656">Самолеты в Толмачах</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text" title="Широта: 54.766480, Долгота: 83.218113">Трасса в Морозово</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text" title="Легостаево: 54.629538, 83.830282; Бердские скалы: 54.609444, 84.010556">Легостаевский заказник + Бердские скалы</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text" title="Барсуковская: 54.370500, 83.961600; Талицкий: 54.436400, 83.918800">Барсуковская пещера + Талицкий водопад</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text" title="Широта: 53.785954, Долгота: 82.314175">Сузун (музей)</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 31</div><div class="event-text" title="Широта: 54.228627, Долгота: 81.709384">Мраморное озеро</div></td>
-                        <td></td>
+                        <td class="empty"></td><td class="empty"></td>
                     </tr>
                 </tbody>
             </table>
@@ -147,105 +430,148 @@
                 <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td></td><td></td><td></td><td></td><td></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text">Праздник Весны и Труда</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 2</div><div class="event-text">Свободно</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text special">Праздник Весны и Труда</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 2</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text free">Свободно</div></td>
                         <td><div class="date-num">4</div></td><td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 9</div><div class="event-text">День Победы (колонна)</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 9</div><div class="event-text special">День Победы (колонна)</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text free">Свободно</div></td>
                         <td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 16</div><div class="event-text" title="ГПНТБ, ул. Восход, 15">ОТКРЫТИЕ МОТОСЕЗОНА</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 16</div><div class="event-text special">Открытие мотосезона</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 23</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 23</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 30</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 30</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td><div class="date-num">31</div></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                        <td><div class="date-num">31</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- АВГУСТ (всё свободно) -->
-        <div class="month-block">
-            <div class="month-title">Август</div>
-            <table>
-                <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td></td><td></td><td></td><td></td><td></td><td></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td><td><div class="date-num">5</div></td><td><div class="date-num">6</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 7</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">9</div></td><td><div class="date-num">10</div></td><td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">16</div></td><td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 21</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 28</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text">Свободно</div></td>
-                    </tr>
-                    <tr>
-                        <td><div class="date-num">30</div></td><td><div class="date-num">31</div></td><td></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- ИЮНЬ (всё свободно) -->
+        <!-- ИЮНЬ (исправленная сетка под 2027 год) -->
         <div class="month-block">
             <div class="month-title">Июнь</div>
             <table>
                 <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text">Свободно</div></td>
+                        <td class="empty"></td>
+                        <td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 6</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 6</div><div class="event-text">Свободно</div></td>
                         <td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td><td><div class="date-num">10</div></td><td><div class="date-num">11</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 13</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 13</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text free">Свободно</div></td>
                         <td><div class="date-num">15</div></td><td><div class="date-num">16</div></td><td><div class="date-num">17</div></td><td><div class="date-num">18</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 20</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 20</div><div class="event-text">Свободно</div></td>
                         <td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 27</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 27</div><div class="event-text">Свободно</div></td>
-                        <td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td><td></td>
+                        <td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ИЮЛЬ -->
+        <div class="month-block">
+            <div class="month-title">
+                Июль
+                <span class="month-badge">★ главный месяц</span>
+            </div>
+            <table>
+                <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                        <td><div class="date-num">1</div></td><td><div class="date-num">2</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 3</div><div class="event-text" data-tooltip="📍 Руян-на-Оби&#10;56.146664, 83.955849">Руян-на-Оби</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text" data-tooltip="📍 Карпысак: 55.052740, 83.728697&#10;📍 Буготак: 54.900000, 83.650000">Карпысакский вдп. + Буготакские сопки</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">5</div></td><td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text" data-tooltip="📍 54.849341, 83.041352">Маяк на Шлюзе</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text" data-tooltip="📍 55.012622, 82.650656">Самолеты в Толмачах</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 17</div><div class="event-text" data-tooltip="📍 54.766480, 83.218113">Трасса в Морозово</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text" data-tooltip="📍 Легостаево: 54.629538, 83.830282&#10;📍 Бердские скалы: 54.609444, 84.010556">Легостаевский заказник + Бердские скалы</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 24</div><div class="event-text" data-tooltip="📍 Барсуковская: 54.370500, 83.961600&#10;📍 Талицкий: 54.436400, 83.918800">Барсуковская пещера + Талицкий водопад</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text" data-tooltip="📍 53.785954, 82.314175">Сузун (музей)</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 31</div><div class="event-text" data-tooltip="📍 54.228627, 81.709384">Мраморное озеро</div></td>
+                        <td class="empty"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- АВГУСТ -->
+        <div class="month-block">
+            <div class="month-title">Август</div>
+            <table>
+                <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 1</div><div class="event-text free">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">2</div></td><td><div class="date-num">3</div></td><td><div class="date-num">4</div></td><td><div class="date-num">5</div></td><td><div class="date-num">6</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 7</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 8</div><div class="event-text free">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">9</div></td><td><div class="date-num">10</div></td><td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 14</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text free">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">16</div></td><td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 21</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text free">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 28</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text free">Свободно</div></td>
+                    </tr>
+                    <tr>
+                        <td><div class="date-num">30</div></td><td><div class="date-num">31</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
                     </tr>
                 </tbody>
             </table>
@@ -258,39 +584,97 @@
                 <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td></td><td></td><td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text">Свободно</div></td>
+                        <td class="empty"></td><td class="empty"></td>
+                        <td><div class="date-num">1</div></td><td><div class="date-num">2</div></td><td><div class="date-num">3</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 4</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 5</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">6</div></td><td><div class="date-num">7</div></td><td><div class="date-num">8</div></td><td><div class="date-num">9</div></td><td><div class="date-num">10</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 11</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 12</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">13</div></td><td><div class="date-num">14</div></td><td><div class="date-num">15</div></td><td><div class="date-num">16</div></td><td><div class="date-num">17</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text" title="Экспоцентр, ул. Станционная, 104">Закрытие (Ночные Волки)</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 18</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 19</div><div class="event-text special" data-tooltip="📍 Экспоцентр, ул. Станционная, 104">Закрытие (Ночные Волки)</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">20</div></td><td><div class="date-num">21</div></td><td><div class="date-num">22</div></td><td><div class="date-num">23</div></td><td><div class="date-num">24</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text" title="Площадь Пименова">ГОРОДСКОЕ ЗАКРЫТИЕ СЕЗОНА</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 25</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 26</div><div class="event-text special" data-tooltip="📍 Площадь Пименова">Городское закрытие сезона</div></td>
                     </tr>
                     <tr>
-                        <td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td><td></td><td></td><td></td>
+                        <td><div class="date-num">27</div></td><td><div class="date-num">28</div></td><td><div class="date-num">29</div></td><td><div class="date-num">30</div></td>
+                        <td class="empty"></td><td class="empty"></td><td class="empty"></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <!-- Итог -->
+        <!-- ================= FOOTER ================= -->
         <div class="footer-stats">
-            <span>Количество выходных дней</span>
-            <div class="total-days">55</div>
+            <div class="stat">
+                <div class="stat-value">55</div>
+                <div class="stat-label">нерабочих дней в сезоне</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">9</div>
+                <div class="stat-label">загородных маршрутов</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">ключевых событий</div>
+            </div>
         </div>
 
+        <p class="footer-note">
+            📍 Координаты указаны для навигаторов. Точное время и место сбора уточняйте в
+            <a href="https://vk.ru/hsfc54" target="_blank" rel="noopener noreferrer">паблике HSFC</a>.
+        </p>
+
     </div>
+</div>
+
+<script>
+    (function () {
+        var tooltip = document.createElement('div');
+        tooltip.className = 'floating-tooltip';
+        document.body.appendChild(tooltip);
+
+        function showTip(el) {
+            tooltip.textContent = el.getAttribute('data-tooltip');
+            tooltip.classList.add('visible');
+
+            var rect = el.getBoundingClientRect();
+            var tipRect = tooltip.getBoundingClientRect();
+
+            var left = rect.left + rect.width / 2 - tipRect.width / 2;
+            left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+
+            var top = rect.top - tipRect.height - 10;
+            if (top < 8) {
+                top = rect.bottom + 10;
+            }
+
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = top + 'px';
+        }
+
+        function hideTip() {
+            tooltip.classList.remove('visible');
+        }
+
+        document.querySelectorAll('[data-tooltip]').forEach(function (el) {
+            el.addEventListener('mouseenter', function () { showTip(el); });
+            el.addEventListener('mouseleave', hideTip);
+            el.addEventListener('focus', function () { showTip(el); });
+            el.addEventListener('blur', hideTip);
+        });
+
+        window.addEventListener('scroll', hideTip, true);
+    })();
+</script>
 
 </body>
 </html>
