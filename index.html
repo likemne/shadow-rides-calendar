@@ -324,7 +324,7 @@
             border-radius: 8px;
             font-size: 12px;
             line-height: 1.45;
-            max-width: 320px;
+            max-width: 340px;
             z-index: 9999;
             pointer-events: none;
             opacity: 0;
@@ -389,7 +389,7 @@
         <div class="legend-item"><span class="legend-swatch swatch-weekend"></span> Выходной или праздник</div>
         <div class="legend-item"><span class="legend-swatch swatch-free">✓</span> День доступен для поездки</div>
         <div class="legend-item"><span class="legend-swatch swatch-special">!</span> Ключевое событие сезона</div>
-        <div class="legend-item"><span class="legend-swatch swatch-ring">★</span> Кольцевой маршрут с ночёвкой</div>
+        <div class="legend-item"><span class="legend-swatch swatch-ring">★</span> Многодневный маршрут с ночёвкой</div>
         <div class="legend-item"><span class="legend-swatch swatch-info">?</span> Наведите на маршрут — координаты</div>
     </div>
 
@@ -433,7 +433,10 @@
 
         <!-- МАЙ -->
         <div class="month-block">
-            <div class="month-title">Май</div>
+            <div class="month-title">
+                Май
+                <span class="month-badge">★ майские выезды</span>
+            </div>
             <table>
                 <thead><tr><th>пн</th><th>вт</th><th>ср</th><th>чт</th><th>пт</th><th>сб</th><th>вс</th></tr></thead>
                 <tbody>
@@ -451,17 +454,17 @@
                     <tr>
                         <td class="weekend"><div class="date-num"><span class="check">✓</span> 10</div><div class="event-text free">Свободно</div></td>
                         <td><div class="date-num">11</div></td><td><div class="date-num">12</div></td><td><div class="date-num">13</div></td><td><div class="date-num">14</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 15</div><div class="event-text" data-tooltip="📍 Лебединое озеро (Алтайский край, Советский р-н)&#10;52.288300, 85.409400">Лебединое озеро</div></td>
                         <td class="weekend"><div class="date-num"><span class="check">✓</span> 16</div><div class="event-text special">Открытие мотосезона</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">17</div></td><td><div class="date-num">18</div></td><td><div class="date-num">19</div></td><td><div class="date-num">20</div></td><td><div class="date-num">21</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text free">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 23</div><div class="event-text free">Свободно</div></td>
+                        <td class="ring"><div class="date-num"><span class="check">✓</span> 22</div><div class="event-text ring-text" data-tooltip="★ Многодневный маршрут с ночёвкой (22–23 мая)&#10;&#10;День 1: Бийск&#10;📍 Бийск: 52.539167, 85.207222&#10;&#10;День 2: Чемал&#10;📍 Чемал: 51.412200, 86.003100&#10;&#10;Бийск также в составе кольца 12–14 июня">Алтай 1/2: Бийск</div></td>
+                        <td class="ring"><div class="date-num"><span class="check">✓</span> 23</div><div class="event-text ring-text" data-tooltip="★ Многодневный маршрут с ночёвкой (22–23 мая)&#10;&#10;День 2: Чемал + возвращение&#10;📍 Чемал: 51.412200, 86.003100">Алтай 2/2: Чемал</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td><td><div class="date-num">28</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text free">Свободно</div></td>
+                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text" data-tooltip="📍 Барнаул&#10;53.354779, 83.769783&#10;&#10;Также в составе кольца 12–14 июня">Барнаул</div></td>
                         <td class="weekend"><div class="date-num"><span class="check">✓</span> 30</div><div class="event-text free">Свободно</div></td>
                     </tr>
                     <tr>
@@ -577,8 +580,8 @@
                     </tr>
                     <tr>
                         <td><div class="date-num">23</div></td><td><div class="date-num">24</div></td><td><div class="date-num">25</div></td><td><div class="date-num">26</div></td><td><div class="date-num">27</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 28</div><div class="event-text free">Свободно</div></td>
-                        <td class="weekend"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text free">Свободно</div></td>
+                        <td class="ring"><div class="date-num"><span class="check">✓</span> 28</div><div class="event-text ring-text" data-tooltip="★ Многодневный маршрут с ночёвкой (28–29 августа)&#10;&#10;Озеро Бурсоль (Алтайский край, Бурлинский р-н)&#10;📍 53.066700, 78.416700&#10;&#10;День 1 — выезд, ночёвка">Бурсоль 1/2</div></td>
+                        <td class="ring"><div class="date-num"><span class="check">✓</span> 29</div><div class="event-text ring-text" data-tooltip="★ Многодневный маршрут с ночёвкой (28–29 августа)&#10;&#10;Озеро Бурсоль&#10;📍 53.066700, 78.416700&#10;&#10;День 2 — осмотр, возвращение">Бурсоль 2/2</div></td>
                     </tr>
                     <tr>
                         <td><div class="date-num">30</div></td><td><div class="date-num">31</div></td>
@@ -630,7 +633,7 @@
                 <div class="stat-label">нерабочих дней в сезоне</div>
             </div>
             <div class="stat">
-                <div class="stat-value">17</div>
+                <div class="stat-value">21</div>
                 <div class="stat-label">маршрутов в плане</div>
             </div>
             <div class="stat">
